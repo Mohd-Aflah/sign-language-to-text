@@ -250,6 +250,13 @@ try {
     f.append(c, l);
     $('hands').append(f);
   }
+  for (const [person, r] of Object.entries(info.test.people)) {
+    const row = $('people').insertRow(),
+      share = (model) => `${((model.right / r.photos) * 100).toFixed(1)}%`;
+    row.append(document.createElement('th'));
+    row.firstChild.textContent = `Volunteer ${person}`;
+    for (const model of [r.first, r.new]) row.insertCell().textContent = share(model);
+  }
   rest();
 } catch (e) {
   console.error(e);

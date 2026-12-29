@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Reader, Speller, features } from '../src/letters.js';
+import { readNpz } from '../training/npz.js';
 const load = (p) => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))),
   info = load('model/letters.json'),
   reader = new Reader(info),
@@ -12,13 +13,29 @@ test('browser model gives the same scores as PyTorch', () => {
     [...info.letters].forEach((l, i) => assert.ok(Math.abs(r[l] - c.expected[i]) < 2e-3));
   }
 });
-test('the reported test result is what the browser model really scores', () => {
-  const t = hands.filter((r) => r.split === 'test');
-  assert.equal(t.length, info.photos[2]);
-  assert.ok(
-    Math.abs(t.filter((r) => reader.read(r.w, r.hand !== 'Right')[0][0] === r.label).length / t.length - info.test) <
-      1e-6,
-  );
+test('the reported results are what the browser model really scores', () => {
+  const old = hands.filter((r) => r.split === 'test'),
+    right = old.filter((r) => reader.read(r.w, r.hand !== 'Right')[0][0] === r.label);
+  assert.equal(old.length, info.test.first_photos.hand_found);
+  assert.equal(right.length, info.test.first_photos.new.right);
+
+  const d = readNpz(fs.readFileSync(new URL('../training/photos.npz', import.meta.url))),
+    score = { 8: 0, 9: 0, 10: 0 };
+  d.person.forEach((person, i) => {
+    if (!(person in score) || !d.found[i]) return;
+    const p = Array.from({ length: 21 }, (_, j) =>
+      Array.from(d.points.subarray((i * 21 + j) * 3, (i * 21 + j + 1) * 3)),
+    );
+    if (reader.read(p, !d.right[i])[0][0] === info.letters[d.letter[i]]) score[person]++;
+  });
+  for (const [person, n] of Object.entries(score)) assert.equal(n, info.test.people[person].new.right);
+});
+test('the drawn guide hands are read as their own letter', () => {
+  for (const [letter, p] of Object.entries(load('model/guide.json'))) {
+    const [best, score] = reader.read(p)[0];
+    assert.equal(best, letter);
+    assert.ok(score > 0.6, `${letter} scored ${score}`);
+  }
 });
 test('size and position of the hand do not matter', () => {
   const p = hands[0].w,

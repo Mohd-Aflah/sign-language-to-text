@@ -1,0 +1,26 @@
+name: Train
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          pip install --only-binary :all: --require-hashes -r training/requirements.txt
+      - run: python training/train.py
+      - run: python training/evaluate.py
+      - name: Save the model and the comparison
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add model training/comparison.json
+          git commit -m "Save the trained model and the comparison"
+          git push

@@ -19,6 +19,7 @@ body {
 }
 main,
 #guide,
+#results,
 footer {
   max-width: 1240px;
   margin: auto;
@@ -152,6 +153,23 @@ button:disabled {
   max-width: 68ch;
   margin: 0 0 16px;
 }
+#results {
+  padding-top: 44px;
+  padding-bottom: 0;
+}
+#results p {
+  max-width: 62ch;
+}
+#results table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+#results th,
+#results td {
+  text-align: left;
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  border-bottom: 2px solid var(--ink);
+}
 #hands {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
@@ -194,6 +212,7 @@ footer a {
   }
   #side,
   #guide,
+  #results,
   footer {
     padding-left: 16px;
     padding-right: 16px;
