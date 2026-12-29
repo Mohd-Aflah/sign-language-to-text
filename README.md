@@ -4,7 +4,7 @@ Spell with the American Sign Language alphabet in front of your camera and watch
 
 ![Sign Language to Text screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/sign-language-to-text/
+**Live demo:** https://signs.aflah.xyz/
 
 ## Features
 
