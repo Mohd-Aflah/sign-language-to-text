@@ -1,0 +1,28 @@
+name: Measure the photos
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['training/photos.py', '.github/workflows/photos.yml']
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libegl1 libgles2 libgl1
+          pip install --only-binary :all: mediapipe==0.10.35 numpy pillow
+      - run: python training/photos.py
+      - name: Save the points
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add training/photos.npz training/photos.txt
+          git commit -m "Save hand points measured from the ASL-HG photos"
+          git push
