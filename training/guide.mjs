@@ -5,7 +5,7 @@ const rows = JSON.parse(fs.readFileSync(new URL('hands.json', import.meta.url)))
     (r) => r.split === 'train' && !'JZ'.includes(r.label),
   ),
   out = {};
-for (const l of [...new Set(rows.map((r) => r.label))].sort()) {
+for (const l of [...new Set(rows.map((r) => r.label))].sort((a, b) => a.localeCompare(b))) {
   const g = rows
       .filter((r) => r.label === l)
       .map((r) => {
