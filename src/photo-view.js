@@ -78,7 +78,7 @@ export async function open(file) {
   }
 }
 $('file').onchange = (e) => {
-  if (e.target.files[0]) open(e.target.files[0]);
+  if (e.target.files[0]) void open(e.target.files[0]);
   e.target.value = ''; // the same file can be chosen again
 };
 drop.addEventListener('dragover', (e) => {
@@ -89,7 +89,7 @@ drop.addEventListener('dragleave', () => drop.classList.remove('over'));
 drop.addEventListener('drop', (e) => {
   e.preventDefault();
   drop.classList.remove('over');
-  if (e.dataTransfer.files[0]) open(e.dataTransfer.files[0]);
+  if (e.dataTransfer.files[0]) void open(e.dataTransfer.files[0]);
   else told.textContent = 'That was not a file. Save the picture first, then drop the file here.';
 });
 $('recorded').onclick = async () => {

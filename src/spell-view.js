@@ -65,7 +65,7 @@ const stage = new Stage($('spell-stage'), {
 $('camera').onclick = () => {
   if (stage.mode === 'camera' || stage.mode === 'starting') return stage.stop('The camera is off.');
   still();
-  stage.camera();
+  void stage.camera();
 };
 $('demo').onclick = () => {
   if (stage.mode === 'recorded') return stage.stop('The demo was stopped.');

@@ -127,7 +127,7 @@ function restart() {
 $('practice-camera').onclick = () => {
   if (stage.mode === 'camera' || stage.mode === 'starting') return stage.stop('The camera is off.');
   restart();
-  stage.camera();
+  void stage.camera();
 };
 $('example').onclick = () => {
   if (stage.mode === 'recorded') return stage.stop('The example was stopped.');

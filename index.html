@@ -194,7 +194,7 @@
           <div class="row"><label class="inline">Hands<select id="who"></select></label><label class="inline">Model<select id="version"></select></label><button type="button" id="grid-csv">Save as CSV</button></div>
           <p id="mistakes" role="status"></p>
           <div class="bench wide-left">
-            <div class="scroll"><table class="grid" id="grid"></table></div>
+            <div class="scroll"><table class="grid" id="grid"><thead><tr><th scope="col">Loading</th></tr></thead></table></div>
             <div class="stack cell">
               <h3 id="cell-name"></h3>
               <p id="cell-count"></p>
@@ -233,7 +233,7 @@
             <p>Both use the same measurements of the hand and need no training. One takes the closest of the 24 drawn hands, the other the closest of all training hands.</p>
             <div class="scroll">
               <table>
-                <thead><tr id="simple-people"></tr></thead>
+                <thead><tr id="simple-people"><th scope="col">Reader</th></tr></thead>
                 <tbody id="by-reader"></tbody>
               </table>
             </div>
