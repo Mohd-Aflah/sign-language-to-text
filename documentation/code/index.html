@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="--h:95">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run it and train it | Sign Language to Text</title>
+<meta name="description" content="Start it on your computer, test it, find the code and train the model again.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://signs.aflah.xyz/documentation/code/">
+<meta property="og:title" content="Run it and train it | Sign Language to Text"><meta property="og:description" content="Start it on your computer, test it, find the code and train the model again."><meta property="og:image" content="https://signs.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="light"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a>
+  <nav aria-label="Main">
+    <div><p>Read a hand</p><a href="../../" data-for="spell"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z"/></svg> Spell</a><a href="../../#photo" data-for="photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg> Read a photo</a></div>
+    <div><p>Learn</p><a href="../../#learn" data-for="learn"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M226.53,56.41l-96-32a8,8,0,0,0-5.06,0l-96,32A8,8,0,0,0,24,64v80a8,8,0,0,0,16,0V75.1L73.59,86.29a64,64,0,0,0,20.65,88.05c-18,7.06-33.56,19.83-44.94,37.29a8,8,0,1,0,13.4,8.74C77.77,197.25,101.57,184,128,184s50.23,13.25,65.3,36.37a8,8,0,0,0,13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64,64,0,0,0,20.65-88l44.12-14.7a8,8,0,0,0,0-15.18ZM176,120A48,48,0,1,1,89.35,91.55l36.12,12a8,8,0,0,0,5.06,0l36.12-12A47.89,47.89,0,0,1,176,120ZM128,87.57,57.3,64,128,40.43,198.7,64Z"/></svg> Learn</a><a href="../../#practice" data-for="practice"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Practice</a></div>
+    <div><p>Results</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/sign-language-to-text"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>It reads the fingerspelling alphabet, not sign language as a whole. Video and photos stay on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../guide/">Using it</a><a href="../method/">How a hand becomes a letter</a><a href="../paper/">Research paper</a><a href="../code/" aria-current="page">Run it and train it</a><a href="../limits/">Limits and credits</a></aside>
+<article class="prose">
+<h1>Run it and train it</h1>
+<p class="lead">Start it on your computer, test it, find the code and train the model again.</p>
+<h2 id="run-it">Run it</h2>
+<p>It is a static site, so any web server works:</p>
+<pre><code class="language-bash">npx serve .
+</code></pre>
+<p>Then open the address it prints. Browsers allow the camera only on <code>localhost</code> or <code>https</code>.</p>
+
+<h2 id="test-it">Test it</h2>
+<pre><code class="language-bash">npm install
+npm test
+</code></pre>
+<p>The tests check the letter model against PyTorch, work out every published number again in JavaScript, and check typing, practice, left hands, unsteady signs and the messages for camera problems. <code>npm run measure</code> writes the result files again.</p>
+
+<h2 id="files">Files</h2>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/letters.js</code></td><td>Hand points to letter, letters to text</td></tr><tr><td><code>src/spell-view.js</code></td><td>Spell: camera, demo, text and settings</td></tr><tr><td><code>src/photo-view.js</code></td><td>Read a photo</td></tr><tr><td><code>src/learn-view.js</code>, <code>src/signs.js</code></td><td>The letters, and how to form them in words</td></tr><tr><td><code>src/practice-view.js</code>, <code>src/practice.js</code></td><td>Practice, and its rules without the page</td></tr><tr><td><code>src/accuracy-view.js</code></td><td>Tables and the grid of mistakes</td></tr><tr><td><code>src/stage.js</code>, <code>src/camera.js</code></td><td>Camera picture and recorded hands, and the messages for camera problems</td></tr><tr><td><code>src/detector.js</code></td><td>Starts MediaPipe</td></tr><tr><td><code>src/hand.js</code></td><td>Draws a hand in 3D on a plain canvas</td></tr><tr><td><code>src/page.js</code>, <code>src/style.css</code></td><td>Small helpers and styles</td></tr><tr><td><code>model/letters.json</code></td><td>Trained network and test results</td></tr><tr><td><code>model/guide.json</code></td><td>One typical hand for each letter</td></tr><tr><td><code>model/accuracy.json</code>, <code>model/examples.json</code></td><td>All results of the Accuracy page, and one recorded hand for each cell of the grids</td></tr><tr><td><code>training/hands.json</code></td><td>Hand points of the first photo collection</td></tr><tr><td><code>training/photos.npz</code></td><td>Hand points of the ten volunteers</td></tr><tr><td><code>training/photos.py</code></td><td>Downloads their photos and measures the points</td></tr><tr><td><code>training/train.py</code></td><td>Compares four settings and trains the best</td></tr><tr><td><code>training/comparison.json</code></td><td>Results of every comparison run</td></tr><tr><td><code>training/evaluate.py</code></td><td>The final test, for the first model and the new one</td></tr><tr><td><code>training/previous.json</code></td><td>The first model, kept for the comparison</td></tr><tr><td><code>training/measure.mjs</code>, <code>training/people.mjs</code></td><td>Work out every table of the site and the paper, without Python</td></tr><tr><td><code>training/npz.js</code></td><td>Reads <code>photos.npz</code></td></tr><tr><td><code>training/guide.mjs</code></td><td>Chooses the typical hands</td></tr><tr><td><code>vendor/mediapipe/</code></td><td>Hand detection</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper</td></tr><tr><td><code>test/</code></td><td>Tests</td></tr><tr><td><code>site/</code>, <code>kit/</code></td><td>Builds the documentation pages, and the look of the site</td></tr></tbody></table></div>
+
+<h2 id="training-it-again">Training it again</h2>
+<pre><code class="language-bash">pip install -r training/requirements.txt
+python training/train.py
+python training/evaluate.py
+node training/guide.mjs
+node training/measure.mjs
+</code></pre>
+<p><code>requirements.txt</code> lists exact files for Python 3.13 on Linux. On other systems, install <code>numpy</code> and <code>torch</code> instead. The Train workflow does the same on GitHub. Start it by hand. It needs no graphics card.</p>
+<p>To measure the hand points yourself, install <code>mediapipe</code>, <code>numpy</code> and <code>pillow</code>, then run <code>python training/photos.py</code>. It downloads 1.2 GB.</p>
+
+<h2 id="adding-your-own-hands">Adding your own hands</h2>
+<p>Each entry in <code>training/hands.json</code> looks like this:</p>
+<pre><code class="language-json">{ &quot;split&quot;: &quot;train&quot;, &quot;file&quot;: &quot;A19&quot;, &quot;label&quot;: &quot;A&quot;, &quot;w&quot;: [[0.01, 0.08, 0.02]], &quot;hand&quot;: &quot;Right&quot; }
+</code></pre>
+<p><code>w</code> holds 21 points from MediaPipe&#39;s <code>worldLandmarks</code>. Add entries from more people to make the model fairer and more accurate, and keep each person in one split only. Then train it again.</p>
+
+<p class="next"><a href="../paper/">Back: Research paper</a><a href="../limits/">Next: Limits and credits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

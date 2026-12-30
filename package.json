@@ -1,1 +1,18 @@
-{"name":"sign-language-to-text","version":"1.0.0","type":"module","license":"MIT","author":"Mohammed Aflah <support@aflah.xyz>","scripts":{"start":"npx serve .","test":"node --test"}}
+{
+  "name": "sign-language-to-text",
+  "version": "2.0.0",
+  "description": "Reads the fingerspelling alphabet of American Sign Language from a camera or a photo, in the browser",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "measure": "node training/measure.mjs",
+    "site": "node site/build.mjs"
+  },
+  "author": "Mohammed Aflah <support@aflah.xyz> (https://aflah.xyz)",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "marked": "^18.4.5"
+  }
+}

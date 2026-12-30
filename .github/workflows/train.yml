@@ -17,6 +17,7 @@ jobs:
           pip install --only-binary :all: --require-hashes -r training/requirements.txt
       - run: python training/train.py
       - run: python training/evaluate.py
+      - run: node training/measure.mjs
       - name: Save the model and the comparison
         run: |
           git config user.name "Mohammed Aflah"

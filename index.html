@@ -2,71 +2,260 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sign Language to Text by Mohammed Aflah</title>
-    <meta
-      name="description"
-      content="Spell with the American Sign Language alphabet in front of your camera and watch it become text. Video never leaves your device."
-    />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffcf33'/><path d='M12 28V6M17 17V5M22 18V7M12 18l-5-4M12 26h10v-9' stroke='%23251a4d' stroke-width='4' stroke-linecap='round' fill='none'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Sign Language to Text</title>
+<meta name="description" content="Reads the fingerspelling alphabet of American Sign Language from your camera or a photo, with practice, a drawn guide and measured results. Nothing leaves your device.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://signs.aflah.xyz/">
+<meta property="og:title" content="Sign Language to Text"><meta property="og:description" content="Reads the fingerspelling alphabet of American Sign Language from your camera or a photo, with practice, a drawn guide and measured results. Nothing leaves your device."><meta property="og:image" content="https://signs.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:95}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<link rel="stylesheet" href="./kit/look.css">
+<script src="./kit/kit.js" data-first="light" data-views="spell photo learn practice accuracy"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
   </head>
-  <body>
-    <main>
-      <section id="stage">
-        <video id="video" playsinline muted hidden></video
-        ><canvas id="draw" width="720" height="720" role="img" aria-label="Hand points"></canvas
-        ><span id="mark">© Mohammed Aflah, support@aflah.xyz</span>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a>
+  <nav aria-label="Main">
+    <div><p>Read a hand</p><a href="./#spell" data-for="spell"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z"/></svg> Spell</a><a href="./#photo" data-for="photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg> Read a photo</a></div>
+    <div><p>Learn</p><a href="./#learn" data-for="learn"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M226.53,56.41l-96-32a8,8,0,0,0-5.06,0l-96,32A8,8,0,0,0,24,64v80a8,8,0,0,0,16,0V75.1L73.59,86.29a64,64,0,0,0,20.65,88.05c-18,7.06-33.56,19.83-44.94,37.29a8,8,0,1,0,13.4,8.74C77.77,197.25,101.57,184,128,184s50.23,13.25,65.3,36.37a8,8,0,0,0,13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64,64,0,0,0,20.65-88l44.12-14.7a8,8,0,0,0,0-15.18ZM176,120A48,48,0,1,1,89.35,91.55l36.12,12a8,8,0,0,0,5.06,0l36.12-12A47.89,47.89,0,0,1,176,120ZM128,87.57,57.3,64,128,40.43,198.7,64Z"/></svg> Learn</a><a href="./#practice" data-for="practice"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Practice</a></div>
+    <div><p>Results</p><a href="./#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/sign-language-to-text"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>It reads the fingerspelling alphabet, not sign language as a whole. Video and photos stay on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="spell" class="stack">
+        <header class="head">
+          <h1>Spell with your hand</h1>
+          <p>Show the letters of the American Sign Language alphabet to the camera and they become text. The video is read on this device and never sent anywhere.</p>
+        </header>
+        <div class="bench">
+          <div class="stack">
+            <div class="stage" id="spell-stage"></div>
+            <div class="row"><button type="button" class="main" id="camera">Start camera</button><button type="button" id="demo">Watch a demo</button></div>
+            <p class="note" id="spell-told" role="status">Start the camera, or watch the demo first. Either hand works.</p>
+          </div>
+          <div class="stack">
+            <section class="panel stack reading">
+              <h2>Current letter</h2>
+              <div class="now"><strong id="letter">–</strong><p id="score">Nothing is being read</p></div>
+              <label>Held<progress id="held" max="1" value="0"></progress></label>
+              <div><p class="quiet small">Next two candidates</p><ol class="bars" id="rivals"></ol></div>
+            </section>
+            <section class="panel stack">
+              <h2>Settings</h2>
+              <label><span>Hold time: <output id="hold-told"></output></span><input type="range" id="hold-time" min="300" max="2500" step="100" /></label>
+              <label><span>Lowest score: <output id="lowest-told"></output></span><input type="range" id="lowest" min="30" max="95" step="5" /></label>
+              <p class="quiet small">Raise them for fewer wrong letters, lower them for faster typing. They are kept in this browser and also used for practice.</p>
+              <div><button type="button" class="plain" id="usual">Use the normal settings</button></div>
+            </section>
+          </div>
+        </div>
+        <section class="panel stack">
+          <label class="big">Your text<textarea id="text" rows="2" spellcheck="false"></textarea></label>
+          <div class="row">
+            <button type="button" id="space">Space</button><button type="button" id="back">Delete</button><button type="button" id="add-J">J</button><button type="button" id="add-Z">Z</button>
+            <span class="gap"></span>
+            <button type="button" id="speak">Read aloud</button><button type="button" id="copy">Copy</button><button type="button" id="save">Save as text</button><button type="button" id="clear">Clear</button>
+          </div>
+          <p class="quiet small">J and Z need movement, which this model cannot read. Type them, or use the two buttons.</p>
+        </section>
       </section>
-      <section id="side">
-        <h1>Sign language to text</h1>
-        <div id="now">
-          <span id="letter">A</span>
-          <div id="hold"><i></i></div>
+
+      <section data-view="photo" class="stack">
+        <header class="head">
+          <h1>Read a photo</h1>
+          <p>Open a picture of one hand and get the letter it shows. The picture is read on this device and never sent anywhere.</p>
+        </header>
+        <div class="bench">
+          <div class="stack">
+            <div class="drop" id="drop">
+              <canvas id="photo-canvas" role="img" aria-label="Your picture with the points of the hand" hidden></canvas>
+              <p>Drop a picture here</p>
+            </div>
+            <div class="row"><label class="btn main pick">Open a picture<input type="file" id="file" accept="image/*" /></label><button type="button" id="recorded">Use a recorded hand</button></div>
+            <p class="note" id="photo-told" role="status">Choose a photo with one hand, the wrist included, held as for the camera.</p>
+          </div>
+          <div class="stack">
+            <section class="panel stack" id="photo-result" hidden>
+              <h2>Best letter</h2>
+              <div class="now"><strong id="photo-letter"></strong><p id="photo-score"></p></div>
+              <div><p class="quiet small">The five highest scores</p><ol class="bars" id="photo-top"></ol></div>
+              <p class="quiet small" id="photo-note"></p>
+            </section>
+            <section class="panel stack">
+              <h2>What helps</h2>
+              <ul class="plain-list">
+                <li>One hand, whole and sharp, against a calm background</li>
+                <li>The palm side towards the camera, as the other person sees it</li>
+                <li>A score is not a promise. For one test volunteer the model read every M as N</li>
+              </ul>
+            </section>
+          </div>
         </div>
-        <p id="msg" role="status">Spell with the American Sign Language alphabet.</p>
-        <label for="text">Your text</label><textarea id="text" rows="2"></textarea>
-        <div class="row">
-          <button id="space">Space</button><button id="back">Delete</button><button id="speak">Read aloud</button>
+      </section>
+
+      <section data-view="learn" class="stack">
+        <div class="stack" id="all-letters">
+          <header class="head">
+            <h1>Learn the letters</h1>
+            <p>Each drawing is a real hand from the training photos, as your own hand looks in the mirrored camera picture. Choose a letter to turn it and to see what it is mixed up with.</p>
+          </header>
+          <ul class="hands" id="chart"></ul>
+          <p class="note">J and Z are drawn in the air: J with the little finger of the I hand, Z with the index finger. One picture cannot show that, so the model does not read them.</p>
+          <section class="panel stack">
+            <label class="big">See a word as hands<input id="word" value="HAND" maxlength="24" autocomplete="off" spellcheck="false" /></label>
+            <ul class="hands small-hands" id="word-hands"></ul>
+          </section>
         </div>
-        <div class="row"><button id="cam" class="main">Start camera</button><button id="demo">Watch HELLO</button></div>
-        <p class="small">Your video is read on this device and never sent anywhere.</p>
+        <div class="stack" id="one-letter" hidden>
+          <header class="head">
+            <h1 id="letter-name" tabindex="-1"></h1>
+            <p id="letter-how"></p>
+          </header>
+          <div class="row"><button type="button" id="to-chart">All letters</button><button type="button" id="before"></button><button type="button" id="after"></button><button type="button" class="main" id="try-letter">Practise it</button></div>
+          <div class="bench even">
+            <section class="panel stack">
+              <canvas id="turn" class="turn" role="img" tabindex="0"></canvas>
+              <div class="row"><button type="button" id="front">Front</button><button type="button" id="side-on">Side</button><button type="button" id="behind">Back</button><label class="tick"><input type="checkbox" id="left-hand" />Left hand</label></div>
+              <p class="quiet small">Drag the hand or use the arrow keys to turn it. The thumb is darker or coloured, so that you can follow it.</p>
+            </section>
+            <section class="panel stack">
+              <h2>What it is mixed up with</h2>
+              <p id="letter-share"></p>
+              <dl class="pairs" id="letter-facts"></dl>
+              <ul class="hands small-hands" id="rival-hands"></ul>
+              <p class="quiet small">Numbers in brackets count photos. The closest other letter is the wrong letter with the highest score, also where the answer was right.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="practice" class="stack">
+        <header class="head">
+          <h1>Practice</h1>
+          <p>Show what is asked. Letters that go wrong, and letters you have not tried, come up more often.</p>
+        </header>
+        <div class="bench">
+          <div class="stack">
+            <div class="stage" id="practice-stage"></div>
+            <div class="row"><button type="button" class="main" id="practice-camera">Start camera</button><button type="button" id="example">Watch an example</button></div>
+            <p class="note" id="practice-told" role="status">Start the camera, then hold the sign until the bar is full.</p>
+          </div>
+          <section class="panel stack">
+            <fieldset class="row"><legend>Ask for</legend><label class="tick"><input type="radio" name="ask" value="letter" checked />A letter</label><label class="tick"><input type="radio" name="ask" value="word" />A short word</label></fieldset>
+            <h2>Show this</h2>
+            <p class="asked" id="asked" role="img"></p>
+            <label>Held<progress id="practice-held" max="1" value="0"></progress></label>
+            <p class="quiet" id="seen-now">Nothing is being read</p>
+            <div class="row"><button type="button" id="show-hint">Show the sign</button><button type="button" id="skip">Skip</button></div>
+            <canvas id="hint" class="hint" width="440" height="440" role="img" hidden></canvas>
+            <p class="quiet small" id="fair"></p>
+          </section>
+        </div>
+        <section class="panel stack">
+          <h2>Your results</h2>
+          <p id="practice-sum"></p>
+          <ol class="bars wide" id="practice-table"></ol>
+          <div class="row"><button type="button" id="forget">Forget my results</button><span class="quiet small">They are kept in this browser only.</span></div>
+        </section>
+      </section>
+
+      <section data-view="accuracy" class="stack">
+        <header class="head">
+          <h1>How well it reads</h1>
+          <p>The model was tested on three volunteers whose hands it had never seen, with 100 photos of every letter from each. A photo where no hand was found counts as wrong.</p>
+        </header>
+        <section class="panel stack">
+          <h2>Letters read correctly</h2>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Hands</th><th scope="col" class="num">Photos</th><th scope="col" class="num">Hand found</th><th scope="col" class="num">First version</th><th scope="col" class="num">This version</th><th scope="col" class="num">Right letter in the first three</th></tr></thead>
+              <tbody id="by-person"></tbody>
+            </table>
+          </div>
+          <p id="pairs-told"></p>
+        </section>
+        <section class="panel stack">
+          <h2>Which letters are mixed up</h2>
+          <div class="row"><label class="inline">Hands<select id="who"></select></label><label class="inline">Model<select id="version"></select></label><button type="button" id="grid-csv">Save as CSV</button></div>
+          <p id="mistakes" role="status"></p>
+          <div class="bench wide-left">
+            <div class="scroll"><table class="grid" id="grid"></table></div>
+            <div class="stack cell">
+              <h3 id="cell-name"></h3>
+              <p id="cell-count"></p>
+              <canvas id="cell-hand" class="turn" role="img" tabindex="0"></canvas>
+              <p class="quiet small" id="cell-told"></p>
+              <ol class="bars" id="cell-scores"></ol>
+              <div><button type="button" id="cell-try">Practise this letter</button></div>
+            </div>
+          </div>
+        </section>
+        <div class="cols two">
+        <div class="stack">
+          <section class="panel stack">
+            <h2>What the lowest score does</h2>
+            <p>With a higher limit fewer photos get an answer, and fewer of the answers are wrong. The normal setting is 60%. It was set before this table was made.</p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th scope="col">Lowest score</th><th scope="col" class="num">Photos answered</th><th scope="col" class="num">Of these right</th><th scope="col" class="num">Wrong answers</th></tr></thead>
+                <tbody id="by-score"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel stack">
+            <h2>What these numbers do not say</h2>
+            <ul class="plain-list">
+              <li>Three people are a small test. The ten volunteers all come from Dhaka, Bangladesh, and results for other people can be lower</li>
+              <li>The photos show hands held still. Live video has not been measured</li>
+              <li>A, E, M, N, S and T are all closed fists and are easily confused</li>
+              <li>The alphabet is a small part of sign language, which also uses words, movement, face and grammar</li>
+            </ul>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="panel stack">
+            <h2>Against two simple readers</h2>
+            <p>Both use the same measurements of the hand and need no training. One takes the closest of the 24 drawn hands, the other the closest of all training hands.</p>
+            <div class="scroll">
+              <table>
+                <thead><tr id="simple-people"></tr></thead>
+                <tbody id="by-reader"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel stack">
+            <h2>How the settings were chosen</h2>
+            <p>Four settings were compared on volunteers 1 to 7 only, each time leaving one person out, with three random starts. The average of both columns decided.</p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th scope="col">Trained on</th><th scope="col" class="num">Person left out</th><th scope="col" class="num">First collection</th><th scope="col" class="num">Average</th></tr></thead>
+                <tbody id="by-setting"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        </div>
       </section>
     </main>
-    <section id="guide">
-      <h2>How to make each letter</h2>
-      <p>
-        Drawn as your signing hand looks in the mirrored camera picture. Either hand works. J and Z are missing because
-        they need movement, so type those two.
-      </p>
-      <div id="hands"></div>
-    </section>
-    <section id="results">
-      <h2>How well it reads</h2>
-      <p>
-        The model learned from the hands of seven volunteers and a smaller, mixed set of photos. It was then tested on
-        three other volunteers, with 2,400 photos of each. The first version of the model read the same photos.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Letters read correctly</th>
-            <th>First version</th>
-            <th>This version</th>
-          </tr>
-        </thead>
-        <tbody id="people"></tbody>
-      </table>
-      <p>
-        It read all 100 photos of volunteer 8's M as N, and most of the C photos as O, so check those letters. The
-        photos show hands held still for the camera. Live video has not been measured.
-      </p>
-    </section>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/spell-view.js"></script>
+    <script type="module" src="src/photo-view.js"></script>
+    <script type="module" src="src/learn-view.js"></script>
+    <script type="module" src="src/practice-view.js"></script>
+    <script type="module" src="src/accuracy-view.js"></script>
   </body>
 </html>

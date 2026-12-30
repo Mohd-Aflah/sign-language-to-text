@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" style="--h:95">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | Sign Language to Text</title>
+<meta name="description" content="Reading the alphabet from 21 hand points, tested on people the model had never seen.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://signs.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | Sign Language to Text"><meta property="og:description" content="Reading the alphabet from 21 hand points, tested on people the model had never seen."><meta property="og:image" content="https://signs.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="light"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Sign Language to Text</a>
+  <nav aria-label="Main">
+    <div><p>Read a hand</p><a href="../../" data-for="spell"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z"/></svg> Spell</a><a href="../../#photo" data-for="photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg> Read a photo</a></div>
+    <div><p>Learn</p><a href="../../#learn" data-for="learn"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M226.53,56.41l-96-32a8,8,0,0,0-5.06,0l-96,32A8,8,0,0,0,24,64v80a8,8,0,0,0,16,0V75.1L73.59,86.29a64,64,0,0,0,20.65,88.05c-18,7.06-33.56,19.83-44.94,37.29a8,8,0,1,0,13.4,8.74C77.77,197.25,101.57,184,128,184s50.23,13.25,65.3,36.37a8,8,0,0,0,13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64,64,0,0,0,20.65-88l44.12-14.7a8,8,0,0,0,0-15.18ZM176,120A48,48,0,1,1,89.35,91.55l36.12,12a8,8,0,0,0,5.06,0l36.12-12A47.89,47.89,0,0,1,176,120ZM128,87.57,57.3,64,128,40.43,198.7,64Z"/></svg> Learn</a><a href="../../#practice" data-for="practice"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Practice</a></div>
+    <div><p>Results</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/sign-language-to-text"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>It reads the fingerspelling alphabet, not sign language as a whole. Video and photos stay on this device.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../guide/">Using it</a><a href="../method/">How a hand becomes a letter</a><a href="../paper/" aria-current="page">Research paper</a><a href="../code/">Run it and train it</a><a href="../limits/">Limits and credits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">Reading the alphabet from 21 hand points, tested on people the model had never seen.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>This report describes a small neural network that reads 24 letters of the American Sign Language fingerspelling alphabet from one picture of a hand. An existing hand detector finds 21 points. The network sees only bone directions and fingertip distances computed from them, has 39,288 weights and runs in a web browser. The question is how well such a reader works for people it has never seen. It was trained on photos of seven volunteers and a small mixed collection, and tested once on 7,200 photos of three other volunteers. It read 92.0%, 100.0% and 98.7% of their letters correctly. An earlier version trained only on the mixed collection read 84.7%, 92.0% and 95.7%. On 64 photos of the mixed collection the new version reached 76.6%. Most mistakes come from one volunteer, whose M was always read as N and whose C was read as O in 69 of 100 photos. J and Z are left out because they need movement. Three test people are few, live video was not measured, and fingerspelling is only a small part of sign language.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Fingerspelling writes a word letter by letter with one hand. In American Sign Language it is used for names and for words without a sign of their own. It is a small part of the language. Whole signs, movement, the face and the grammar carry most of the meaning, and a reader of the alphabet does not understand any of them.</p>
+<p>This project asks a narrow question. How well can a very small network read the still letters of the alphabet for a person it has never seen, when it gets only the points that a ready-made detector finds?</p>
+<p>What is different here is the way of testing and the setting, not the algorithm:</p>
+<ul>
+<li>Results are given for each test person, and all photos of a person are either in training or in the test.</li>
+<li>The earlier version of the model is scored on the same photos, and so are two readers that need no training.</li>
+<li>Everything runs in the browser of the reader, and every number can be worked out again from the files in the repository with one command.</li>
+</ul>
+
+<h2 id="related-work">Related work</h2>
+<p>Bragg and others describe the field of sign language processing and warn that work on it often ignores Deaf culture and the structure of the languages [1]. They also name fingerspelling as one part among many.</p>
+<p>Pugeault and Bowden built a reader of the ASL alphabet that worked in real time with a depth camera [2]. They also left out J and Z. Shi and others collected fingerspelling from online videos and read whole letter sequences in natural signing [3, 4]. That task is much harder than the one here, because letters flow into each other and are seldom held still. The results of this report must not be compared with theirs.</p>
+<p>The hand points come from MediaPipe Hands, which finds a palm and then 21 points with depth in one camera picture [5]. It is part of the MediaPipe framework [6].</p>
+
+<h2 id="data">Data</h2>
+<div class="scroll"><table><thead><tr><th>Item</th><th>First collection</th><th>Volunteers</th></tr></thead><tbody><tr><td>Source</td><td>&quot;Sign language&quot; on Roboflow Universe, part of Roboflow 100 [7]</td><td>ASL-HG [8, 9]</td></tr><tr><td>Licence</td><td>CC BY 4.0</td><td>CC BY 4.0</td></tr><tr><td>People</td><td>Not recorded</td><td>10 student volunteers in Dhaka, Bangladesh</td></tr><tr><td>Used for training</td><td>427 hands</td><td>16,800 photos of volunteers 1 to 7</td></tr><tr><td>Used to choose settings</td><td>120 hands</td><td>The same seven people, one left out at a time</td></tr><tr><td>Used for the test</td><td>64 photos, a hand was found in 56</td><td>7,200 photos of volunteers 8, 9 and 10</td></tr></tbody></table></div>
+<p>ASL-HG has 100 photos for each person and letter. The numbers above leave out J, Z and the digits. The photos were taken with one phone model.</p>
+<p><strong>From photo to points.</strong> <code>training/photos.py</code> runs the hand detector on each photo and stores 21 points in tenths of a millimetre. The photos themselves are not in the repository. A hand was found in 23,980 of 24,000 photos. The 20 others are 3 of volunteer 3 and 17 of volunteer 8, all 17 with the letter H.</p>
+<p><strong>Letters left out.</strong> J and Z are drawn in the air. One picture cannot show that.</p>
+<p><strong>What the labels mean.</strong> The label is the letter that the person was asked to show. The description of the data set does not say how well the volunteers sign.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Measurements.</strong> Let p0 to p20 be the points, with p0 at the wrist and p9 at the knuckle of the middle finger. A left hand is mirrored first. All points are moved so that the wrist is at zero, and divided by the palm length |p9 - p0|. The network gets 95 numbers:</p>
+<ul>
+<li>the directions of the 20 bones, each as three numbers with length 1</li>
+<li>the 10 distances between the five fingertips</li>
+<li>the 25 distances from each fingertip to the wrist and to four knuckles (points 0, 5, 9, 13 and 17)</li>
+</ul>
+<p>These numbers do not depend on the place or the size of the hand. They do depend on how it is turned, which matters: K and P, and also G and Q, differ mostly in direction.</p>
+<p><strong>Network.</strong> Two hidden layers with 192 and 96 units and ReLU, dropout of 0.3 after each [10], and 24 outputs. That makes 39,288 weights. The first version had 96 and 64 units and 16,984 weights.</p>
+<p><strong>Training.</strong> 4,000 steps with 128 hands each. 38 hands of each step come from the first collection and 90 from the volunteers. The loss is cross entropy with label smoothing of 0.05 [11]. The optimiser is AdamW [12] with a learning rate of 0.003 that falls along a cosine [13] and a weight decay of 0.01.</p>
+<p><strong>Variation of the training hands.</strong> Each hand is turned by random angles around three axes (standard deviations 0.22, 0.28 and 0.16 radians), stretched along each axis by a random factor (0.08), and each point is moved a little (0.035 palm lengths).</p>
+<p><strong>From letters to text.</strong> A letter is typed when the same letter had the highest score, and a score of at least 0.6, for 900 milliseconds. Gaps of up to 250 milliseconds are allowed. These values were set by hand and not tuned on data.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p><strong>Choice of the settings.</strong> Four settings were compared with volunteers 1 to 7 only. Each was trained seven times without one person and scored on that person, and also scored on the 120 validation hands of the first collection. This was repeated with three random starts, so 84 networks were trained. The average of both scores decided. The chosen setting was then trained once on all seven people.</p>
+<p><strong>Test.</strong> The photos of volunteers 8, 9 and 10 and the test photos of the first collection were scored after the choice. The first version of the model was scored on the same photos. A photo without a hand counts as wrong. The measure is the share of photos with the right letter.</p>
+<p><strong>Later analysis.</strong> Three more things were worked out for this report from the stored points, after the test. Nothing was changed because of them.</p>
+<ul>
+<li>How often the right letter is among the first three.</li>
+<li>What happens when answers below a lowest score are held back.</li>
+<li>Two readers without training, on the same 95 numbers. One takes the closest of 24 typical hands, the other the closest of all 17,224 training hands. Closeness is the plain Euclidean distance. The numbers were not scaled or weighted for these readers.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+<p><strong>New people</strong></p>
+<div class="scroll"><table><thead><tr><th>Hands</th><th>Photos</th><th>First version</th><th>This version</th><th>Right letter in the first three</th></tr></thead><tbody><tr><td>Volunteer 8</td><td>2,400</td><td>84.7%</td><td>92.0%</td><td>99.1%</td></tr><tr><td>Volunteer 9</td><td>2,400</td><td>92.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>Volunteer 10</td><td>2,400</td><td>95.7%</td><td>98.7%</td><td>100.0%</td></tr><tr><td>First collection</td><td>64</td><td>71.9%</td><td>76.6%</td><td>not counted</td></tr></tbody></table></div>
+<p>The 100 photos of one letter by one person look much alike, so they are closer to one example than to 100. Counted that way there are 72 pairs of a person and a letter. The new version reads at least 90% of the photos correctly in 68 of them, the first version in 62.</p>
+<p><span class="" style="display:block"><img src="../img/accuracy.png" alt="The grid of answers for volunteer 8, as the site shows it" loading="lazy"></span></p>
+<p><strong>Mistakes.</strong> The new version is wrong for 224 of the 7,200 photos:</p>
+<div class="scroll"><table><thead><tr><th>Person</th><th>Shown</th><th>Answer</th><th>Photos</th></tr></thead><tbody><tr><td>Volunteer 8</td><td>M</td><td>N</td><td>100</td></tr><tr><td>Volunteer 8</td><td>C</td><td>O</td><td>69</td></tr><tr><td>Volunteer 8</td><td>H</td><td>No hand found</td><td>17</td></tr><tr><td>Volunteer 8</td><td>H</td><td>A, C, G, M, P or Y, once each</td><td>6</td></tr><tr><td>Volunteer 10</td><td>T</td><td>S</td><td>24</td></tr><tr><td>Volunteer 10</td><td>X</td><td>G</td><td>8</td></tr></tbody></table></div>
+<p><strong>Lowest score</strong></p>
+<div class="scroll"><table><thead><tr><th>Lowest score</th><th>Photos answered</th><th>Of these right</th><th>Wrong answers</th></tr></thead><tbody><tr><td>none</td><td>99.8%</td><td>97.1%</td><td>207</td></tr><tr><td>30%</td><td>99.8%</td><td>97.1%</td><td>206</td></tr><tr><td>40%</td><td>99.7%</td><td>97.1%</td><td>206</td></tr><tr><td>50%</td><td>98.7%</td><td>97.6%</td><td>172</td></tr><tr><td>60%</td><td>97.2%</td><td>98.3%</td><td>117</td></tr><tr><td>70%</td><td>95.7%</td><td>98.7%</td><td>90</td></tr><tr><td>80%</td><td>92.8%</td><td>98.9%</td><td>71</td></tr><tr><td>90%</td><td>87.6%</td><td>99.8%</td><td>13</td></tr><tr><td>95%</td><td>79.9%</td><td>100.0%</td><td>2</td></tr></tbody></table></div>
+<p>The last share is rounded: 5,751 of 5,753 answers are right.</p>
+<p><strong>Readers without training</strong></p>
+<div class="scroll"><table><thead><tr><th>Reader</th><th>Volunteer 8</th><th>Volunteer 9</th><th>Volunteer 10</th></tr></thead><tbody><tr><td>Closest typical hand</td><td>62.8%</td><td>77.8%</td><td>71.8%</td></tr><tr><td>Closest training hand</td><td>67.6%</td><td>89.8%</td><td>84.5%</td></tr><tr><td>This version</td><td>92.0%</td><td>100.0%</td><td>98.7%</td></tr></tbody></table></div>
+<p><strong>Choice of the settings</strong></p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Person left out</th><th>First collection</th><th>Average</th></tr></thead><tbody><tr><td>First photos only</td><td>94.7%</td><td>88.1%</td><td>91.4%</td></tr><tr><td>New people only</td><td>95.8%</td><td>78.2%</td><td>87.0%</td></tr><tr><td>Both</td><td>96.7%</td><td>85.5%</td><td>91.1%</td></tr><tr><td>Both, larger network</td><td>96.9%</td><td>86.4%</td><td>91.7%</td></tr></tbody></table></div>
+
+<h2 id="discussion">Discussion</h2>
+<p>The new version is better than the first for each of the three people, by 7.3, 8.0 and 3.0 points. The first version got many of its mistakes from letters that differ in one finger, such as U, V and R, or X and T. These are gone or rare now. The gain on the first collection is three photos out of 64, which is too small to say much.</p>
+<p>The remaining mistakes are not spread out. 169 of the 224 are two letters of one person. For a user this means that the reader either works for a letter or fails almost every time, and an average hides that. The M and the N of that person differ only in how many fingers lie over the thumb, and the thumb is hidden in the picture. The detector must guess it, so the difference may already be lost in the points. This was not examined.</p>
+<p>The difference between people is larger than the difference between settings. The best two settings are 0.3 points apart, while the test people are up to 8 points apart. More people would tell more than more tuning.</p>
+<p>The simple readers are clearly worse, so the network adds something beyond the measurements. They were not tuned, and a better distance would probably narrow the gap.</p>
+<p>A higher lowest score helps. At 90% only 13 answers of 6,308 are wrong. These are photos of hands held still, however, and in live video the scores may behave differently.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Three test people. No confidence interval is given, because photos of one person are not independent examples.</li>
+<li>All ten volunteers are students from one city, photographed with one phone model. Results for other people, ages and cameras can be lower. The first collection hints at this: only 76.6% there.</li>
+<li>The final model was trained once with one random start. How much the test result changes with another start was not measured.</li>
+<li>Live video, typing speed and the hold rule were not measured. No user took part in a test of the site.</li>
+<li>The later analysis uses the same test photos as the main result.</li>
+<li>A, E, M, N, S and T are all closed fists and are easily confused.</li>
+<li>J and Z, digits and two-handed signs are not read.</li>
+<li>Skin tone, age and disability were not examined.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>This is a teaching project about the alphabet. It does not understand sign language, and it must not replace an interpreter in a hospital, a court, a school or anywhere else where a mistake matters.</p>
+<p>No Deaf person took part in making it. The descriptions of the hand shapes were not checked by a Deaf teacher. People who want to sign should learn from Deaf people. The practice page checks a hand shape for a small model, which is not the same as signing well.</p>
+<p>The camera picture and photos are read on the device of the user. The page has no server that could receive them, and it stores only settings and practice results in the browser. The photos used for training were shared for reuse by their authors, who report that the volunteers of ASL-HG agreed to take part [9]. This repository holds only hand points, no photos.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>With Node.js 22 or later:</p>
+<ol>
+<li><code>npm install</code></li>
+<li><code>npm run measure</code> scores both models and both simple readers on the stored points, and writes <code>model/accuracy.json</code> and <code>model/examples.json</code>. It takes about ten seconds.</li>
+<li><code>npm test</code> checks the browser model against scores from PyTorch, works out the published results again and compares the tables of this report with them.</li>
+</ol>
+<p>To train again, follow the chapter &quot;Training it again&quot; in <a href="../guide/">DOCUMENTATION.md</a>. It needs Python and no graphics card. A new training can give slightly different numbers.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>D. Bragg, O. Koller, M. Bellard, L. Berke, P. Boudreault, A. Braffort, N. Caselli, M. Huenerfauth, H. Kacorri, T. Verhoef, C. Vogler, M. R. Morris. Sign Language Recognition, Generation, and Translation: An Interdisciplinary Perspective. 2019. <a href="https://arxiv.org/abs/1908.08597">https://arxiv.org/abs/1908.08597</a></li>
+<li>N. Pugeault, R. Bowden. Spelling it out: Real-time ASL fingerspelling recognition. IEEE International Conference on Computer Vision Workshops, 1114-1119, 2011. <a href="https://doi.org/10.1109/ICCVW.2011.6130290">https://doi.org/10.1109/ICCVW.2011.6130290</a></li>
+<li>B. Shi, A. Martinez Del Rio, J. Keane, J. Michaux, D. Brentari, G. Shakhnarovich, K. Livescu. American Sign Language fingerspelling recognition in the wild. 2018. <a href="https://arxiv.org/abs/1810.11438">https://arxiv.org/abs/1810.11438</a></li>
+<li>B. Shi, A. Martinez Del Rio, J. Keane, D. Brentari, G. Shakhnarovich, K. Livescu. Fingerspelling recognition in the wild with iterative visual attention. 2019. <a href="https://arxiv.org/abs/1908.10546">https://arxiv.org/abs/1908.10546</a></li>
+<li>F. Zhang, V. Bazarevsky, A. Vakunov, A. Tkachenka, G. Sung, C.-L. Chang, M. Grundmann. MediaPipe Hands: On-device Real-time Hand Tracking. 2020. <a href="https://arxiv.org/abs/2006.10214">https://arxiv.org/abs/2006.10214</a></li>
+<li>C. Lugaresi et al. MediaPipe: A Framework for Building Perception Pipelines. 2019. <a href="https://arxiv.org/abs/1906.08172">https://arxiv.org/abs/1906.08172</a></li>
+<li>F. Ciaglia, F. S. Zuppichini, P. Guerrie, M. McQuade, J. Solawetz. Roboflow 100: A Rich, Multi-Domain Object Detection Benchmark. 2022. <a href="https://arxiv.org/abs/2211.13523">https://arxiv.org/abs/2211.13523</a></li>
+<li>M. F. I. Pranto et al. ASL-HG: American Sign Language Hand Gesture Image Dataset. Mendeley Data, version 1, 2025. <a href="https://doi.org/10.17632/j4y5w2c8w9.1">https://doi.org/10.17632/j4y5w2c8w9.1</a></li>
+<li>M. F. I. Pranto et al. A comprehensive image dataset of American Sign Language hand gestures. Data in Brief, 2026. <a href="https://doi.org/10.1016/j.dib.2026.112492">https://doi.org/10.1016/j.dib.2026.112492</a></li>
+<li>N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, R. Salakhutdinov. Dropout: A Simple Way to Prevent Neural Networks from Overfitting. Journal of Machine Learning Research 15, 1929-1958, 2014. <a href="https://jmlr.org/papers/v15/srivastava14a.html">https://jmlr.org/papers/v15/srivastava14a.html</a></li>
+<li>C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, Z. Wojna. Rethinking the Inception Architecture for Computer Vision. 2015. <a href="https://arxiv.org/abs/1512.00567">https://arxiv.org/abs/1512.00567</a></li>
+<li>I. Loshchilov, F. Hutter. Decoupled Weight Decay Regularization. 2017. <a href="https://arxiv.org/abs/1711.05101">https://arxiv.org/abs/1711.05101</a></li>
+<li>I. Loshchilov, F. Hutter. SGDR: Stochastic Gradient Descent with Warm Restarts. 2016. <a href="https://arxiv.org/abs/1608.03983">https://arxiv.org/abs/1608.03983</a></li>
+</ol>
+
+<p class="next"><a href="../method/">Back: How a hand becomes a letter</a><a href="../code/">Next: Run it and train it</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

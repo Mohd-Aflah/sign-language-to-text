@@ -1,0 +1,230 @@
+{
+  "name": "Sign Language to Text",
+  "description": "Reads the fingerspelling alphabet of American Sign Language from your camera or a photo, with practice, a drawn guide and measured results. Nothing leaves your device.",
+  "url": "https://signs.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/sign-language-to-text",
+  "hue": 95,
+  "theme": "light",
+  "note": "It reads the fingerspelling alphabet, not sign language as a whole. Video and photos stay on this device.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    {
+      "name": "Read a hand",
+      "items": [
+        {
+          "label": "Spell",
+          "icon": "hand",
+          "view": "spell"
+        },
+        {
+          "label": "Read a photo",
+          "icon": "image",
+          "view": "photo"
+        }
+      ]
+    },
+    {
+      "name": "Learn",
+      "items": [
+        {
+          "label": "Learn",
+          "icon": "student",
+          "view": "learn"
+        },
+        {
+          "label": "Practice",
+          "icon": "target",
+          "view": "practice"
+        }
+      ]
+    },
+    {
+      "name": "Results",
+      "items": [
+        {
+          "label": "Accuracy",
+          "icon": "gauge",
+          "view": "accuracy"
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "lead": "What it does, how well, and how it works.",
+      "parts": [
+        [
+          "README.md",
+          null
+        ],
+        [
+          "README.md",
+          "Features"
+        ],
+        [
+          "README.md",
+          "Results"
+        ],
+        [
+          "README.md",
+          "How it works"
+        ]
+      ]
+    },
+    {
+      "slug": "guide",
+      "title": "Using it",
+      "lead": "Spelling, reading a photo, learning and practising.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Spelling"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Settings"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "When the camera does not start"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Reading a photo"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Learning the letters"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Practising"
+        ]
+      ]
+    },
+    {
+      "slug": "method",
+      "title": "How a hand becomes a letter",
+      "lead": "The steps from a picture to text, and how the model was chosen.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "From picture to letter"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "How the settings were chosen"
+        ]
+      ]
+    },
+    {
+      "slug": "paper",
+      "title": "Research paper",
+      "lead": "Reading the alphabet from 21 hand points, tested on people the model had never seen.",
+      "parts": [
+        [
+          "docs/PAPER.md",
+          null
+        ],
+        [
+          "docs/PAPER.md",
+          "Abstract"
+        ],
+        [
+          "docs/PAPER.md",
+          "Introduction"
+        ],
+        [
+          "docs/PAPER.md",
+          "Related work"
+        ],
+        [
+          "docs/PAPER.md",
+          "Data"
+        ],
+        [
+          "docs/PAPER.md",
+          "Method"
+        ],
+        [
+          "docs/PAPER.md",
+          "Experiments"
+        ],
+        [
+          "docs/PAPER.md",
+          "Results"
+        ],
+        [
+          "docs/PAPER.md",
+          "Discussion"
+        ],
+        [
+          "docs/PAPER.md",
+          "Limits"
+        ],
+        [
+          "docs/PAPER.md",
+          "Ethics and safe use"
+        ],
+        [
+          "docs/PAPER.md",
+          "Reproducing this work"
+        ],
+        [
+          "docs/PAPER.md",
+          "References"
+        ]
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Run it and train it",
+      "lead": "Start it on your computer, test it, find the code and train the model again.",
+      "parts": [
+        [
+          "README.md",
+          "Run it"
+        ],
+        [
+          "README.md",
+          "Test it"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Files"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Training it again"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Adding your own hands"
+        ]
+      ]
+    },
+    {
+      "slug": "limits",
+      "title": "Limits and credits",
+      "lead": "What it cannot do, and whose work it uses.",
+      "parts": [
+        [
+          "README.md",
+          "Limits"
+        ],
+        [
+          "README.md",
+          "Credits"
+        ],
+        [
+          "README.md",
+          "Licence and copyright"
+        ]
+      ]
+    }
+  ]
+}
