@@ -31,6 +31,8 @@ export class Stage {
     if (this.mode !== 'idle') return;
     this.fit();
     if (points) this.paint(pose(points));
+    // An empty stage is wiped, so that the last recorded hand does not stay under the words.
+    else this.canvas.getContext('2d').clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
   fit() {
     const zoom = Math.min(2, devicePixelRatio),
