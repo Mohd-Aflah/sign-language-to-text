@@ -139,3 +139,56 @@ test('a stage with a hand to rest on shows that hand again, and no words over it
   run();
   assert.deepEqual([resting.mode, resting.canvas.drawn, resting.off.hidden], ['idle', true, true]);
 });
+test('a drawn hand fits in the square however it is turned, and keeps its size while it is turned', () => {
+  for (const [letter, found] of Object.entries(guide)) {
+    const front = pose(found, { steady: true });
+    for (const yaw of [0, 0.7, Math.PI / 2, Math.PI, 4])
+      for (const pitch of [-1.4, 0, 0.9]) {
+        const turned = pose(found, { yaw, pitch, steady: true });
+        assert.ok(Math.abs(turned.palm - front.palm) < 1e-12, `${letter} changes its size`);
+        // Half a finger is drawn around every point, so that much room must be left to the sides of the square.
+        for (const [x, y] of turned.points)
+          assert.ok(Math.min(x, y) >= 0.1 * turned.palm && Math.max(x, y) <= 1 - 0.1 * turned.palm, letter);
+      }
+    const filling = pose(found),
+      sides = [0, 1].map((k) => filling.points.map((p) => p[k])),
+      [wide, high] = sides.map((list) => Math.max(...list) - Math.min(...list));
+    assert.ok(Math.abs(Math.max(wide, high) + 0.28 * filling.palm - 1) < 1e-9, `${letter} does not fill the square`);
+    for (const list of sides) assert.ok(Math.abs(Math.min(...list) + Math.max(...list) - 1) < 1e-9, letter);
+  }
+});
+test('a right hand is drawn as in a mirror, and a left hand is its mirror image', () => {
+  const found = guide.L,
+    right = pose(found),
+    left = pose(found, { left: true });
+  // In the points the thumb of this right hand is on the side of larger x. The drawing shows it on the other side.
+  assert.ok(found[4][0] > found[20][0] && right.points[4][0] < right.points[20][0]);
+  right.points.forEach(([x, y, z], i) =>
+    [1 - x, y, z].forEach((value, k) => assert.ok(Math.abs(left.points[i][k] - value) < 1e-12)),
+  );
+  // Seen from behind, left and right change places, and near and far too.
+  const behind = pose(found, { yaw: Math.PI });
+  right.points.forEach(([x, y, z], i) =>
+    [1 - x, y, -z].forEach((value, k) => assert.ok(Math.abs(behind.points[i][k] - value) < 1e-9)),
+  );
+  assert.equal(right.points.length, 23);
+});
+test('the first hand of a detector result becomes plain lists, and only a hand named Left is a left hand', () => {
+  const point = { x: 0.1, y: 0.2, z: 0.3, visibility: 1 },
+    result = (name) => ({
+      worldLandmarks: [[point, point], [{ x: 9, y: 9, z: 9 }]],
+      landmarks: [[{ x: 0.5, y: 0.6, z: 0.7 }], []],
+      handedness: name ? [[{ categoryName: name, score: 0.9 }]] : [],
+    });
+  assert.deepEqual(firstHand(result('Left')), {
+    world: [
+      [0.1, 0.2, 0.3],
+      [0.1, 0.2, 0.3],
+    ],
+    flat: [[0.5, 0.6]],
+    left: true,
+  });
+  assert.equal(firstHand(result('Right')).left, false);
+  assert.equal(firstHand(result()).left, false);
+  assert.equal(firstHand({ worldLandmarks: [], landmarks: [], handedness: [] }), null);
+});
